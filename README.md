@@ -1,6 +1,6 @@
-﻿# Andy and the Pastel de Nata
+# Andy and the Pastel de Nata
 
-[Play the game](https://tomans1.github.io/andy-and-the-pastel-de-nata/)
+[Play the game](https://mansbridge.dev/andy-and-the-pastel-de-nata/)
 
 Explore Quinta da Regaleira in Sintra, Portugal. Find five pastéis de nata, jump to eat them, and return to the palace to unlock the Grand Hall.
 
