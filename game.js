@@ -173,7 +173,7 @@ function burst(x,y,count=15,crumbs=false){
 function takeTart(){
   found.add(room);player.hearts=Math.min(3,player.hearts+1);markHearts();save();
   eat=1.02;route=[];chime([659,831,988,1319]);burst(player.x,player.y-52);
-  message(found.size===5?"Five pastÃ©is! Return to the palace door.":"Delicious!  "+found.size+" of 5 pastÃ©is eaten",2.4);
+  message(found.size===5?"Five pastéis! Return to the palace door.":"Delicious! "+found.size+" of 5 pastéis eaten",2.4);
 }
 function foePosition([x,y,dx,dy,speed]){
   return [x+Math.cos(time*speed)*dx,y+Math.sin(time*speed)*dy];
@@ -223,10 +223,10 @@ function tick(dt){
     zone.flowers.forEach(([x,y],i)=>{
       if(!petals.has(i)&&nearby(x,y,24)){
         petals.add(i);save();burst(x,y-8);chime([440+petals.size*110,660+petals.size*110]);
-        message(petals.size<3?"Flowers in bloom  Â·  "+petals.size+" / 3":"A fresh pastel appeared on the lawn!");
+        message(petals.size<3?"Flowers in bloom  ·  "+petals.size+" / 3":"A fresh pastel appeared on the lawn!");
       }
     });
-    if(petals.size<3)hint="Wake the three flowers  Â·  "+petals.size+" / 3";
+    if(petals.size<3)hint="Wake the three flowers  ·  "+petals.size+" / 3";
   }
   if(available()&&!jump?.caught&&nearby(...zone.pastry,54)){
     hint="Jump to eat the pastel de nata";
@@ -235,7 +235,7 @@ function tick(dt){
     }
   }
   if(zone.rest&&nearby(...zone.rest,27)&&player.hearts<3){player.hearts=3;markHearts();chime([392,523,659]);message("A moment of rest restored your hearts.");}
-  if(zone.entrance&&nearby(...zone.entrance,30))hint=room==="palace"?"Main gate  Â·  The gardens lie uphill":"Labyrinth Grotto";
+  if(zone.entrance&&nearby(...zone.entrance,30))hint=room==="palace"?"Main gate  ·  The gardens lie uphill":"Labyrinth Grotto";
   if(padNear()&&!jump)hint="Jump across the stream";
   for(const foe of zone.foes||[]){
     if(invulnerable<=0&&!jump&&eat<=0&&nearby(...foePosition(foe),25)){hurt();break;}
@@ -244,7 +244,7 @@ function tick(dt){
     const [x,y,target]=exit;
     if(!nearby(x,y,55))continue;
     const locked=target==="hall"&&found.size<5;
-    if(!hint)hint=locked?"Palace locked  Â·  Eat all five pastÃ©is":places[target].name;
+    if(!hint)hint=locked?"Palace locked  ·  Eat all five pastéis":places[target].name;
     if(!locked&&!jump&&eat<=0&&travelLock<=0&&nearby(x,y,target==="cave"?14:21)){
       change(exit);return;
     }
@@ -453,19 +453,19 @@ function showPanel(kind){
     const m=document.createElement("canvas");m.id="estate";m.width=1100;m.height=660;
     m.style.width="100%";m.setAttribute("aria-label","The palace connects to the promenade and lake. From the lake go uphill to the well or enter the cave through the stepping stones.");
     body.append(m);drawMap();
-    line("PastÃ©is eaten  Â·  "+found.size+" / 5");
+    line("Pastéis eaten  ·  "+found.size+" / 5");
     if(found.size===5)line(completed?"The palace is open. Enjoy the gardens!":"Head to the door on the right of Palace Gardens.");
     else if(found.has(room))line("Follow the paths to "+places[scenes.find(s=>places[s].pastry&&!found.has(s))].name+". Follow the gold markers on the paths.");
     else line(room==="grove"&&petals.size===3?"Jump for the tart on the lawn.":places[room].clue);
     button("Back to the gardens",hidePanel);
   }else if(kind==="pause"){
-    line("Five pastÃ©is de nata are hidden around the estate. Jump beside each one to eat it and unlock the palace.");
+    line("Five pastéis de nata are hidden around the estate. Jump beside each one to eat it and unlock the palace.");
     line("Use WASD, the arrow keys or tap a path to move. Jump with Space or double-tap. Dodge the prickly sprites. A pastry restores one heart.");
     button("Continue",hidePanel);button("Estate map",()=>showPanel("map"),"link");
     button("Start over",()=>showPanel("reset"),"link");
   }else if(kind==="win"){
     const pastry=art.nata.cloneNode();pastry.alt="Pastel de nata";body.append(pastry);
-    line("Five pastÃ©is, one very happy Andy. The palace doors swing open and the gardens are yours to roam.");
+    line("Five pastéis, one very happy Andy. The palace doors swing open and the gardens are yours to roam.");
     button("Explore the hall",hidePanel);button("Play again",restart,"link");
   }else{
     line("This resets your pastry hunt and returns Andy to the Palace Gardens.");
